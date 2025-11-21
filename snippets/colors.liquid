@@ -1,0 +1,16 @@
+{% doc %}
+  Injects global theme colors as CSS variables.
+  Uses colors from theme settings.
+
+  @example
+  {% render 'colors' %}
+{% enddoc %}
+
+{% style %}
+  :root {
+    --color-primary: {{ settings.color_primary }};
+    --color-primary-foreground: {{ settings.color_primary_foreground }};
+    --color-secondary: {{ settings.color_secondary }};
+    --color-secondary-foreground: {{ settings.color_secondary_foreground }};
+  }
+{% endstyle %}

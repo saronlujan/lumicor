@@ -1,0 +1,92 @@
+<div x-data="slider()" class="slider mb-5">
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide">
+          <a href="{{ block.settings.link }}" target="{{  block.settings.target }}">
+            <img
+              src="{{ block.settings.image_desktop | image_url  }}"
+              class="hidden w-full md:flex"
+              alt="{{ block.settings.alt }}"
+              width="1920"
+              height="500"
+            >
+            <img
+              src="{{ block.settings.image_mobile | image_url  }}"
+              class="w-full md:hidden"
+              alt="{{ block.settings.alt }}"
+              width="1000"
+              height="500"
+            >
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+    <div
+      class="absolute swiper-pagination flex justify-center items-center [&_.swiper-pagination-bullet-active]:bg-black"
+    ></div>
+    <div class="absolute hidden cursor-pointer left-10  top-0 bottom-0 m-auto z-20 md:flex items-center justify-center bg-black rounded-md size-[40px] [&.swiper-button-disabled]:opacity-50 [&.swiper-button-disabled]:cursor-not-allowed swiper-button-prev">
+      {% render 'icon-chevron-left', class: 'size-6 text-white' %}
+    </div>
+    <div class="absolute hidden cursor-pointer right-10 top-0 bottom-0 m-auto z-20 md:flex items-center justify-center bg-black rounded-md size-[40px] [&.swiper-button-disabled]:opacity-50 [&.swiper-button-disabled]:cursor-not-allowed swiper-button-next">
+      {% render 'icon-chevron-right', class: 'size-6 text-white' %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Slider",
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slider",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Image (Desktop)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image (Mobile)"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt Text",
+          "default": "Slide"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link do Slider"
+        },
+        {
+          "type": "select",
+          "id": "target",
+          "label": "Abrir link em",
+          "default": "_self",
+          "options": [
+            {
+              "value": "_self",
+              "label": "Mesma Janela"
+            },
+            {
+              "value": "_blank",
+              "label": "Nova Janela"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Slider"
+    }
+  ]
+}
+{% endschema %}

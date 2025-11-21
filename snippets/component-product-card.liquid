@@ -1,0 +1,57 @@
+{% assign price = product.price | divided_by: 100.0 %}
+{% assign compare_price = product.compare_at_price | divided_by: 100.0 %}
+
+{% if compare_price > price %}
+    {% assign discount_difference = compare_price | minus: price %}
+    {% assign discount_percentage = discount_difference | times: 100.0 | divided_by: compare_price %}
+    {% assign discount_percentage = discount_percentage | round %}
+{% else %}
+    {% assign discount_percentage = 0 %}
+{% endif %}
+
+<div class="flex flex-col gap-2 mb-5">
+    <div class="relative border rounded-md overflow-hidden">
+        {% if discount_percentage != 0 %}
+            <span class="px-2 py-0.5 bg-red-600 rounded-full text-[10px] absolute text-white left-1 top-1">{{ discount_percentage }}% OFF</span>
+        {% endif %}
+        <a href="{{ product.url }}" class="aspect-square">
+            {% if product.featured_image %}
+                <img src="{{ product.featured_image |  image_url }}" alt="{{ product.title }}" width="" height="" class="w-full" loading="lazy">
+            {% else %}
+                {{ 'product-1' | placeholder_svg_tag }}
+            {% endif %}
+        </a>
+    </div>
+    <footer class="flex flex-col gap-2">
+        <h1 class="line-clamp-3 text-sm md:text-base">{{ product.title }}</h1>
+        <div class="flex justify-between">
+            <div class="flex flex-col">
+                {% if discount_percentage != 0 %}
+                    <span class="text-sm mr-2"
+                        >De <span class="text-red-600 line-through ">{{ product.compare_at_price | money }}</span></span
+                    >
+                    <span class="text-base font-bold">Por {{ product.price | money }}</span>
+                {% else %}
+                    <span class="text-xl">{{ product.price | money }}</span>
+                {% endif %}
+            </div>
+            <div></div>
+        </div>
+        {% comment %}
+            <p class="mt-1 text-center line-clamp-3">{{ product.title }}</p>
+            <section class="mt-auto">
+                {% if discount_percentage != 0 %}
+                    <span class="text-xl font-bold text-red-500 line-through mr-2">{{ product.compare_at_price | money }}</span>
+                    <span class="text-xl font-bold text-green-600">{{ product.price | money }}</span>
+                {% else %}
+                    <span class="text-xl font-bold">{{ product.price | money }}</span>
+                {% endif %}
+            </section>
+            {% if discount_percentage != 0 %}
+                <small class="absolute top-0 left-0 border-t border-l border-zinc-200 px-2 py-1.5 rounded-br-md rounded-bl-none rounded-tl-md bg-zinc-200 group-hover:border-zinc-400">
+                    <span class="font-extrabold text-emerald-600">{{ discount_percentage }}% OFF</span>
+                </small>
+            {% endif %}
+        {% endcomment %}
+    </footer>
+</div>

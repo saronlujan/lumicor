@@ -1,0 +1,115 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Summer",
+    "theme_version": "0.1.0",
+    "theme_author": "Shopify",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Tipografia",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Fontes"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_primary_font",
+        "default": "open_sans_n4",
+        "label": "Fonte Principal"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "select",
+        "id": "max_page_width",
+        "label": "Largura da Página",
+        "options": [
+          {
+            "value": "90rem",
+            "label": "Estreita"
+          },
+          {
+            "value": "110rem",
+            "label": "Larga"
+          }
+        ],
+        "default": "90rem"
+      },
+      {
+        "type": "range",
+        "id": "min_page_margin",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Margem da Página",
+        "default": 20
+      }
+    ]
+  },
+  {
+    "name": "Cores",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cores da Marca"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "default": "#ff3100",
+        "label": "Cor Primária"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_foreground",
+        "default": "#f5f5f5",
+        "label": "Cor do Texto Primário"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "default": "#44484f",
+        "label": "Cor Secundária"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary_foreground",
+        "default": "#f5f5f5",
+        "label": "Cor do Texto Secundário"
+      },
+      {
+        "type": "header",
+        "content": "Fundo e Texto"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "default": "#FFFFFF",
+        "label": "Cor de Fundo"
+      },
+      {
+        "type": "color",
+        "id": "foreground_color",
+        "default": "#333333",
+        "label": "Cor do Texto"
+      },
+      {
+        "type": "range",
+        "id": "input_corner_radius",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "label": "Raio de Borda dos Inputs",
+        "default": 4
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{% doc %}
+  Loads primary font with multiple weights using Shopify Fonts.
+  Generates
+
+  @font-face declarations and CSS variables.
+
+  @example
+  {% render 'fonts' %}
+{% enddoc %}
+
+{% style %}
+  {% comment %} Load font weights: Light (300), Normal (400), Bold (700) {% endcomment %}
+  {{ settings.type_primary_font | font_modify: 'weight', '300' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+
+  :root {
+    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
+    --font-primary--style: {{ settings.type_primary_font.style }};
+    --font-primary--weight: {{ settings.type_primary_font.weight }};
+  }
+{% endstyle %}

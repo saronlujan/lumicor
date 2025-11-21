@@ -1,0 +1,69 @@
+{% comment %}
+  This section is used in the search template to render search results for
+  products, articles, and pages.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/search
+{% endcomment %}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold mb-6">Search</h1>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="mb-8">
+    <div class="flex gap-2">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="Search for products..."
+        class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+      <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+        Search
+      </button>
+    </div>
+  </form>
+
+  {% if search.performed %}
+    {% if search.results_count == 0 %}
+      <p class="text-gray-600">No results found for "{{ search.terms }}"</p>
+    {% else %}
+      <p class="text-gray-600 mb-6">
+        {{ search.results_count }} result{% if search.results_count > 1 %}s{% endif %} for "{{ search.terms }}"
+      </p>
+
+      {% paginate search.results by 20 %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {% for result in search.results %}
+            <div class="border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition">
+              {% assign featured_image = result.featured_image | default: result.image %}
+              {% if featured_image %}
+                <a href="{{ result.url }}" class="block aspect-square">
+                  {% render 'image', class: 'w-full h-full object-cover', image: featured_image, width: 400 %}
+                </a>
+              {% endif %}
+              <div class="p-4">
+                <a href="{{ result.url }}" class="font-medium hover:text-blue-600 transition">
+                  {{ result.title }}
+                </a>
+                {% if result.price %}
+                  <p class="mt-2 text-lg font-semibold">{{ result.price | money_with_currency }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="flex justify-center">
+          {{ paginate | default_pagination }}
+        </div>
+      {% endpaginate %}
+    {% endif %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

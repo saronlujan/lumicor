@@ -1,0 +1,33 @@
+{% assign collection = collections[section.settings.collection] %}
+
+{% if section.settings.collection %}
+    <section class="container mb-10">
+        <div clas="w-full text-center">
+            <h2 class="text-xl md:text-2xl font-bold text-center py-10">{{ collection.title }}</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-5">
+            {% for product in collection.products limit: 10 %}
+                {% render 'component-product-card', product: product %}
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+
+{% schema %}
+{
+    "name": "Products",
+    "settings": [
+        {
+            "type": "collection",
+            "id": "collection",
+            "label": "Coleção",
+            "info": "Selecione a coleção de produtos que deseja exibir."
+        }
+    ],
+    "presets": [
+        {
+            "name": "Produtos"
+        }
+    ]
+}
+{% endschema %}

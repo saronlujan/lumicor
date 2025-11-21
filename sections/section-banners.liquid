@@ -1,0 +1,82 @@
+{% assign total_banners = section.blocks.size %}
+
+{% if total_banners == 1 %}
+  {% assign cols = 'grid-cols-1' %}
+{% elsif total_banners == 2 %}
+  {% assign cols = 'grid-cols-1 md:grid-cols-2' %}
+{% elsif total_banners == 3 %}
+  {% assign cols = 'grid-cols-1 md:grid-cols-3' %}
+{% elsif total_banners == 4 %}
+  {% assign cols = 'grid-cols-1 md:grid-cols-4' %}
+{% endif %}
+
+<section class="container mb-5">
+  <div class="grid {{ cols }} gap-5 -mx-4 md:mx-0">
+    {% for block in section.blocks %}
+      <a
+        href="{{ block.settings.link }}"
+        target="{{ block.settings.target }}"
+        class="overflow-hidden rounded-none md:rounded-md"
+      >
+        <img
+          src="{{ block.settings.image | image_url  }}"
+          alt="{{ block.settings.alt_text }}"
+          width="500"
+          height="200"
+          class="w-full"
+        >
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banners",
+  "blocks": [
+    {
+      "type": "image_banner",
+      "name": "Image Banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagem:"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link:"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt Text"
+        },
+        {
+          "type": "select",
+          "id": "target",
+          "label": "Abrir link:",
+          "default": "_self",
+          "options": [
+            {
+              "value": "_self",
+              "label": "Mesma Janela"
+            },
+            {
+              "value": "_blank",
+              "label": "Nova Janela"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banners"
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}
